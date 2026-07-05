@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download History | videoSandboxx</title>
+  <meta name="description" content="Review and revisit your saved video download sessions in a simple, local-history experience with videoSandboxx." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="/history" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Download History | videoSandboxx" />
+  <meta property="og:description" content="Review and revisit your saved video download sessions in a simple, local-history experience with videoSandboxx." />
+  <meta property="og:url" content="/history" />
+  <meta property="og:image" content="/assets/logo.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Download History | videoSandboxx" />
+  <meta name="twitter:description" content="Review and revisit your saved video download sessions in a simple, local-history experience with videoSandboxx." />
+  <meta name="twitter:image" content="/assets/logo.jpeg" />
+  <meta name="theme-color" content="#050816" />
+  <link rel="icon" type="image/jpeg" href="/assets/favico.jpeg" />
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/navbar.css" />
+  <link rel="stylesheet" href="/css/hero.css" />
+  <link rel="stylesheet" href="/css/cards.css" />
+  <link rel="stylesheet" href="/css/footer.css" />
+  <link rel="stylesheet" href="/css/animation.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <!-- Canvas and Grid Background Patterns -->
+  <canvas id="particle-canvas"></canvas>
+  <div class="bg-grid"></div>
+
+  <!-- Sticky Glass Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="/" class="nav-logo">
+        <img src="/assets/logo.jpeg" alt="videoSandboxx Logo" referrerpolicy="no-referrer" />
+        <span class="nav-logo-text">video<span>Sandboxx</span></span>
+      </a>
+      
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/download" class="nav-link">Download</a></li>
+        <li><a href="/history" class="nav-link active">History</a></li>
+        <li><a href="/about" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle Theme">
+          <i data-lucide="sun" class="icon-sun"></i>
+          <i data-lucide="moon" class="icon-moon"></i>
+        </button>
+        <button class="mobile-toggle" aria-label="Toggle Navigation Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- History Dashboard Layout Container -->
+  <main style="padding-top: 130px; padding-bottom: 80px; flex-grow: 1;" class="container">
+    <div class="hero-glow-1" style="top: 10%;"></div>
+    <div class="hero-glow-2" style="bottom: 30%;"></div>
+
+    <!-- History Header with Controls -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 40px; border-bottom: 1px solid var(--card-border); padding-bottom: 24px;">
+      <div>
+        <h1 class="section-title" style="text-align: left; margin-bottom: 8px;">Saved Downloads</h1>
+        <p style="color: var(--text-secondary); font-size: 1rem;">Manage your active local caches and download profiles again instantly.</p>
+      </div>
+      
+      <!-- Actions Block: Filter input and Reset button -->
+      <div style="display: flex; gap: 16px; align-items: center; width: 100%; max-width: 500px; justify-content: flex-end;">
+        <div class="search-box" style="padding: 6px 16px; flex-grow: 1; border-radius: 30px; box-shadow: none;">
+          <i data-lucide="search" style="width: 18px; height: 18px; color: var(--text-muted); margin-right: 8px;"></i>
+          <input 
+            type="text" 
+            id="history-search-input" 
+            class="search-input" 
+            style="font-size: 0.95rem; padding: 4px 0;" 
+            placeholder="Search saved videos..." 
+          />
+        </div>
+        
+        <button class="btn-secondary" style="padding: 10px 20px; font-size: 0.9rem; border-radius: 30px;" onclick="window.HistoryModule.clearAllHistory()">
+          <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
+          <span>Clear All</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main dynamic Grid where search results populate -->
+    <div id="history-cards-grid">
+      <!-- Loading Placeholder skeleton state -->
+      <div class="cards-grid">
+        <div class="glass" style="height: 380px; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+          <div class="skeleton" style="height: 180px; width: 100%;"></div>
+          <div class="skeleton" style="height: 24px; width: 80%;"></div>
+          <div class="skeleton" style="height: 16px; width: 50%;"></div>
+          <div class="skeleton" style="height: 40px; width: 100%; margin-top: auto;"></div>
+        </div>
+        <div class="glass" style="height: 380px; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+          <div class="skeleton" style="height: 180px; width: 100%;"></div>
+          <div class="skeleton" style="height: 24px; width: 70%;"></div>
+          <div class="skeleton" style="height: 16px; width: 40%;"></div>
+          <div class="skeleton" style="height: 40px; width: 100%; margin-top: auto;"></div>
+        </div>
+        <div class="glass" style="height: 380px; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+          <div class="skeleton" style="height: 180px; width: 100%;"></div>
+          <div class="skeleton" style="height: 24px; width: 90%;"></div>
+          <div class="skeleton" style="height: 16px; width: 60%;"></div>
+          <div class="skeleton" style="height: 40px; width: 100%; margin-top: auto;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Premium Glass Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="footer-logo">
+            <img src="/assets/logo.jpeg" alt="videoSandboxx Logo" referrerpolicy="no-referrer" />
+            <span class="footer-logo-text">video<span>Sandboxx</span></span>
+          </a>
+          <p class="footer-desc">The high-end browser tool designed for fluid media packaging. Experience lightning-fast downloads, clean glassmorphism interfaces, and complete privacy.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Github"><i data-lucide="code"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="send"></i></a>
+            <a href="#" class="social-icon" aria-label="YouTube"><i data-lucide="play-circle"></i></a>
+            <a href="#" class="social-icon" aria-label="Dribbble"><i data-lucide="layers"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links-group">
+          <div class="footer-column">
+            <h4 class="footer-column-title">Product</h4>
+            <ul class="footer-links-list">
+              <li><a href="/download" class="footer-link">Downloader Tool</a></li>
+              <li><a href="/history" class="footer-link">Download History</a></li>
+              <li><a href="/#features" class="footer-link">Key Features</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4 class="footer-column-title">Company</h4>
+            <ul class="footer-links-list">
+              <li><a href="/about" class="footer-link">About Us</a></li>
+              <li><a href="#" class="footer-link">Careers</a></li>
+              <li><a href="#" class="footer-link">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4 class="footer-column-title">Legal</h4>
+            <ul class="footer-links-list">
+              <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
+              <li><a href="/terms" class="footer-link">Terms of Service</a></li>
+              <li><a href="/terms#disclaimer" class="footer-link">DMCA / Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 videoSandboxx. Crafted with precision for visual elegance.</p>
+        <div class="footer-bottom-links">
+          <a href="/privacy" class="footer-bottom-link">Privacy</a>
+          <a href="/terms" class="footer-bottom-link">Terms</a>
+          <a href="/about" class="footer-bottom-link">About</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide Icon Vector Engine -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- FileSaver.js library for high-fidelity client-side downloads -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+  <!-- JS Scripts modules -->
+  <script src="/js/app.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/search.js"></script>
+  <script src="/js/animation.js"></script>
+  <script src="/js/history.js"></script>
+  <script src="/js/downloader.js"></script>
+  <script src="/js/download.js"></script>
+</body>
+</html>

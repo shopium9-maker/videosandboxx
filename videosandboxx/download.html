@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Videos Online | videoSandboxx</title>
+  <meta name="description" content="Use videoSandboxx to analyze and download media links from top platforms in a clean and secure browser experience." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="/download" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Download Videos Online | videoSandboxx" />
+  <meta property="og:description" content="Use videoSandboxx to analyze and download media links from top platforms in a clean and secure browser experience." />
+  <meta property="og:url" content="/download" />
+  <meta property="og:image" content="/assets/logo.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Download Videos Online | videoSandboxx" />
+  <meta name="twitter:description" content="Use videoSandboxx to analyze and download media links from top platforms in a clean and secure browser experience." />
+  <meta name="twitter:image" content="/assets/logo.jpeg" />
+  <meta name="theme-color" content="#050816" />
+  <link rel="icon" type="image/jpeg" href="/assets/favico.jpeg" />
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/navbar.css" />
+  <link rel="stylesheet" href="/css/hero.css" />
+  <link rel="stylesheet" href="/css/cards.css" />
+  <link rel="stylesheet" href="/css/footer.css" />
+  <link rel="stylesheet" href="/css/animation.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <!-- Canvas and Grid Background Patterns -->
+  <canvas id="particle-canvas"></canvas>
+  <div class="bg-grid"></div>
+
+  <!-- Sticky Glass Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="/" class="nav-logo">
+        <img src="/assets/logo.jpeg" alt="videoSandboxx Logo" referrerpolicy="no-referrer" />
+        <span class="nav-logo-text">video<span>Sandboxx</span></span>
+      </a>
+      
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/download" class="nav-link active">Download</a></li>
+        <li><a href="/history" class="nav-link">History</a></li>
+        <li><a href="/about" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle Theme">
+          <i data-lucide="sun" class="icon-sun"></i>
+          <i data-lucide="moon" class="icon-moon"></i>
+        </button>
+        <button class="mobile-toggle" aria-label="Toggle Navigation Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Download Tool Layout Header -->
+  <main style="padding-top: 130px; padding-bottom: 80px; flex-grow: 1;" class="container">
+    <div class="hero-glow-1" style="top: 10%;"></div>
+    <div class="hero-glow-2" style="bottom: 30%;"></div>
+
+    <!-- Central Link Entry Area -->
+    <div style="max-width: 720px; margin: 0 auto 48px auto; text-align: center;">
+      <h1 class="section-title" style="font-size: 2.5rem; margin-bottom: 8px;">Active Sandboxing Engine</h1>
+      <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 1rem;">Paste your media link below to trigger the secure extraction loop.</p>
+      
+      <div class="search-container">
+        <form id="search-form" class="search-box">
+          <div class="search-icon-wrapper">
+            <i data-lucide="search" style="width: 24px; height: 24px;"></i>
+          </div>
+          <input 
+            type="url" 
+            id="video-url" 
+            class="search-input" 
+            required 
+            autocomplete="off" 
+            placeholder="Paste your video link here..." 
+          />
+          <button type="submit" class="search-btn">
+            <span>Analyze URL</span>
+            <i data-lucide="zap" style="width: 18px; height: 18px;"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Active Area where loader or quality cards are generated -->
+    <div id="download-area-container" style="max-width: 900px; margin: 0 auto;">
+      <!-- Initial Idle / Waiting state when no param URL loaded -->
+      <div class="glass animate-fade-in" style="padding: 60px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+        <div style="width: 72px; height: 72px; border-radius: 50%; background: rgba(0, 229, 255, 0.05); border: 1px solid var(--card-border); color: var(--accent-blue); display: flex; align-items: center; justify-content: center;">
+          <i data-lucide="link-2" style="width: 32px; height: 32px;"></i>
+        </div>
+        <div>
+          <h3 style="font-size: 1.4rem; font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">Awaiting Media Handshake</h3>
+          <p style="font-size: 0.95rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto;">Insert a video URL from YouTube, TikTok, Vimeo, or Instagram to compile server configurations and extract downloadable stream packages.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Premium Glass Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="footer-logo">
+            <img src="/assets/logo.jpeg" alt="videoSandboxx Logo" referrerpolicy="no-referrer" />
+            <span class="footer-logo-text">video<span>Sandboxx</span></span>
+          </a>
+          <p class="footer-desc">The high-end browser tool designed for fluid media packaging. Experience lightning-fast downloads, clean glassmorphism interfaces, and complete privacy.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Github"><i data-lucide="code"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="send"></i></a>
+            <a href="#" class="social-icon" aria-label="YouTube"><i data-lucide="play-circle"></i></a>
+            <a href="#" class="social-icon" aria-label="Dribbble"><i data-lucide="layers"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links-group">
+          <div class="footer-column">
+            <h4 class="footer-column-title">Product</h4>
+            <ul class="footer-links-list">
+              <li><a href="/download" class="footer-link">Downloader Tool</a></li>
+              <li><a href="/history" class="footer-link">Download History</a></li>
+              <li><a href="/#features" class="footer-link">Key Features</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4 class="footer-column-title">Company</h4>
+            <ul class="footer-links-list">
+              <li><a href="/about" class="footer-link">About Us</a></li>
+              <li><a href="#" class="footer-link">Careers</a></li>
+              <li><a href="#" class="footer-link">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4 class="footer-column-title">Legal</h4>
+            <ul class="footer-links-list">
+              <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
+              <li><a href="/terms" class="footer-link">Terms of Service</a></li>
+              <li><a href="/terms#disclaimer" class="footer-link">DMCA / Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 videoSandboxx. Crafted with precision for visual elegance.</p>
+        <div class="footer-bottom-links">
+          <a href="/privacy" class="footer-bottom-link">Privacy</a>
+          <a href="/terms" class="footer-bottom-link">Terms</a>
+          <a href="/about" class="footer-bottom-link">About</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide Icon Vector Engine -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- FileSaver.js library for high-fidelity client-side downloads -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+  <!-- JS Scripts modules -->
+  <script src="/js/app.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/search.js"></script>
+  <script src="/js/animation.js"></script>
+  <script src="/js/history.js"></script>
+  <script src="/js/downloader.js"></script>
+  <script src="/js/download.js"></script>
+</body>
+</html>
